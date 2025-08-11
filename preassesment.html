@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      #i {
+        color: red;
+      }
+      #heading {
+        text-align: center;
+        background-color: cadetblue;
+        height: 15vh;
+        padding: 50px;
+        font-weight: 300;
+      }
+      #h3 {
+        font-style: italic;
+      }
+      #e {
+        font-weight: 800;
+      }
+      .cnt1{
+         border:2px  solid grey;
+         margin:3px;
+         padding: 3px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="heading">
+      <h1>Welcome to <span id="i">My First Webpage</span></h1>
+      <h3 id="#h3">Advanced HTML,CSS & Js Example</h3>
+    </div>
+    <div class="cnt1">
+      <p>
+        Clickme to change the color!This is<span id="e"> more challenging</span>
+        HTML page fo students .Famous quote:"Learning never exhausts the
+        mind".Code example console.log("hello world")
+      </p>
+      <p>
+        "The best way to predict the future is to create it"-Abraham Lincoln
+      </p>
+      <img
+        src=""
+        alt="placeholder" placeholder="dummy image" style="border: 2px solid grey;"
+    
+      />
+    </div>
+    <div class="cnt1" >
+      <h2 style="text-align: center;">student Data Table</h2>
+      
+    </div>
+    <div class="cnt1">
+     <h3>Top Skills</h3>
+      <ul>
+         <p class="para1">HTML</p>
+         <li>attributes</li>
+         <Li>tags</Li>
+         <li>forms</li>
+         
+         <p class="para1"> CSS</p>
+            <li>selectors</li>
+            <li>Box model</li>
+            <li>positioning</li>
+         
+               <p class="para1">Javascript</p>
+                <li>DOMS</li>
+                <li>events</li>
+                <li>functions</li>
+       </ul>
+
+      <form action="">
+         <input type="text" id="in" >
+         <button  id="btn1" type="submit">Add skill</button>
+      </form>
+    </div>
+    <div class="cnt1">
+      <h3>Contact Form</h3>
+      <form action="">
+         <p>name:</p>
+         <input type="text">
+         <p>email:</p>
+         <input type="email">
+         <section>
+         <button type="submit" style="padding:3px ;">submit</button>
+         </section>
+      </form>
+    </div>
+   <div class="cnt1">
+      <h1>fun Zone</h1>
+      <button id="btnn">change bg-colour</button>
+   </div>
+    <script>
+      const input=document.getElementById("in");
+      const btn = document.getElementsById("btn1");
+      const para=document.getElementsByClassName("para1");
+
+      input.addEventListener("click", () => {
+       console.log(input.value);
+       para.textContent=input.value;
+          
+     });
+
+     const bg=document.getElementById("btnn")
+     bg.addEventListener("click",() => {
+            document.body.style.backgroundColor="pink";
+     });
+
+
+    </script>
+  </body>
+</html>
