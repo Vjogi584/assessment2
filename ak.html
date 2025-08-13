@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+      @media (max-width: 600px) {
+    body {
+        background-color: lightgreen;
+    }
+}
+    </style>
+</head>
+<body>
+        <main>
+        <div class="container">
+            <!-- This heading will display the current color code -->
+            <h2>Background Color: <span class="color-text">#f1f5f8</span></h2>
+
+            <!-- This is the button that the user will click -->
+            <button class="btn" id="btn">Click Me</button>
+        </div>
+    </main>
+
+</body>
+<script>
+    // All the possible characters for a hex color code
+const hex = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, "A", "B", "C", "D", "E", "F"];
+
+// 1. Get the elements we need from the HTML
+const btn = document.getElementById("btn");
+const colorText = document.querySelector(".color-text");
+
+// 2. Add an event listener to the button
+btn.addEventListener("click", function () {
+  // 3. Create the hex color code string
+  let hexColor = "#"; // Start with a hash symbol
+
+  // 4. Loop 6 times to get 6 characters for our hex code
+  for (let i = 0; i < 6; i++) {
+    const randomNumber = Math.floor(Math.random() * hex.length);
+    hexColor += hex[randomNumber]; // Add a random character from the 'hex' array
+  }
+
+  // 5. Change the background color and the display text
+  document.body.style.backgroundColor = hexColor;
+  colorText.textContent = hexColor;
+});
+</script>
+</html>

@@ -1,0 +1,26 @@
+h4{
+    border: 50px solid=blue;
+    font-style: italic;
+     
+}
+
+p{
+    color: aqua;
+    font-size: 40px;
+}
+
+.a{
+    color: cornflowerblue;
+    font-size: 55px;
+    border: 15px solid=red;
+}
+h1::first-letter{
+    color: crimson;
+
+}
+h3::after{
+    content: "  go to bootcamp";
+}
+#ddd{
+    border:25px  ;
+}

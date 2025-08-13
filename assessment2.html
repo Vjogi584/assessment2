@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h1>assessment 2</h1>
+  </body>
+  <script>
+    const students = [
+     { 
+        id: 1,
+        name: "Amit Sharma",
+        age: 20,
+        course: "Computer Science",
+        marks: 85,
+        feesPaid: true,
+      },
+      {
+        id: 2,
+        name: "Priya Singh",
+        age: 22,
+        course: "Information Technology",
+        marks: 92,
+        feesPaid: false,
+      },
+      {
+        id: 3,
+        name: "Ravi Kumar",
+        age: 19,
+        course: "Electronics",
+        marks: 76,
+        feesPaid: true,
+      },
+      {
+        id: 4,
+        name: "Neha Verma",
+        age: 21,
+        course: "Mechanical",
+        marks: 88,
+        feesPaid: true,
+      },
+      {
+        id: 5,
+        name: "Sohan Lal",
+        age: 23,
+        course: "Civil Engineering",
+        marks: 65,
+        feesPaid: false,
+      },
+      {
+        id: 6,
+        name: "Anjali Mehta",
+        age: 20,
+        course: "Computer Science",
+        marks: 95,
+        feesPaid: true,
+      },
+      {
+        id: 7,
+        name: "Vikas Gupta",
+        age: 22,
+        course: "Information Technology",
+        marks: 58,
+        feesPaid: false,
+      },
+      {
+        id: 8,
+        name: "Pooja Mishra",
+        age: 19,
+        course: "Mechanical",
+        marks: 80,
+        feesPaid: true,
+      },
+      {
+        id: 9,
+        name: "Rajesh Khanna",
+        age: 21,
+        course: "Electronics",
+        marks: 70,
+        feesPaid: false,
+      },
+      {
+        id: 10,
+        name: "Sneha Kapoor",
+        age: 22,
+        course: "Civil Engineering",
+        marks: 90,
+        feesPaid: true,
+      },
+    ];
+    console.log(students);
+
+    const stdName = students.map((students) => students.name);
+    console.log(stdName);
+
+    const stdCourse = students.map((students) => ({
+      name: students.name,
+      course: students.course,
+    }));
+    console.log(stdCourse);
+
+    const stdStat = students.map((students) => ({
+      status: students.marks >= 60 ? "pass" : "fail",
+    }));
+    console.log(stdStat);
+
+    const increasedMarks = students.map((students) => ({
+      marks: students.marks + 5,
+    }));
+    console.log(increasedMarks);
+
+    const csStudents = students.filter(
+      (student) => student.course === "Computer Science");
+    console.log(csStudents);
+
+    const marksAbove80 = students.filter((student) => student.marks > 80);
+    console.log(marksAbove80);
+
+    const unpaidStudents = students.filter((student) => student.feesPaid==true);
+    console.log(unpaidStudents);
+
+    const ageAbove20MarksAbove70 = students.filter(
+      (student) => student.age > 20 && student.marks > 70
+    );
+    console.log(ageAbove20MarksAbove70);
+
+    const mechBelow85 = students.filter(
+      (student) => student.course === "Mechanical" && student.marks < 85
+    );
+    console.log(mechBelow85);
+
+   
+const totalMarks = students.reduce((sum, student) => sum + student.marks, 0);
+console.log(totalMarks);
+
+const avgMarks = students.reduce((sum, student) => sum + student.marks, 0) / students.length;
+console.log(avgMarks);
+
+const feesPaidCount = students.reduce((count, student) => count + (student.feesPaid ? 1 : 0), 0);
+console.log(feesPaidCount);
+
+
+const highestMarks = students.reduce((max, student) => 
+  student.marks > max ? student.marks : max
+, 0);
+console.log(highestMarks);
+
+const studentsByCourse = students.reduce((grouped, student) => {
+  if (!grouped[student.course]) {
+    grouped[student.course] = [];
+  }
+  grouped[student.course].push(student);
+  return grouped;
+}, {});
+
+console.log(studentsByCourse);
+
+
+
+
+
+    
+  </script>
+</html>

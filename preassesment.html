@@ -10,7 +10,7 @@
       }
       #heading {
         text-align: center;
-        background-color: cadetblue;
+        background-color: rgb(143, 187, 232);
         height: 15vh;
         padding: 50px;
         font-weight: 300;
@@ -21,11 +21,29 @@
       #e {
         font-weight: 800;
       }
-      .cnt1{
-         border:2px  solid grey;
-         margin:3px;
-         padding: 3px;
+      .cnt1 {
+        border: 2px solid grey;
+        margin: 3px;
+        padding: 3px;
       }
+      table {
+            border-collapse: collapse;
+            width: 60%; 
+            margin: 20px ;
+            align-items: center;
+        }
+        th, td {
+            border: 1px solid #383737; 
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #c4d79b; 
+        }
+        #dnt{
+          align-content: center;
+          align-items: center;
+        }
     </style>
   </head>
   <body>
@@ -44,71 +62,109 @@
       </p>
       <img
         src=""
-        alt="placeholder" placeholder="dummy image" style="border: 2px solid grey;"
-    
+        alt="placeholder"
+        placeholder="dummy image"
+        style="border: 2px solid grey"
       />
     </div>
-    <div class="cnt1" >
-      <h2 style="text-align: center;">student Data Table</h2>
-      
+    <div class="cnt1">
+      <h2 style="text-align: center">student Data Table</h2>
+      <table  id="dnt">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>age</th>
+            <th>course</th>
+          </tr>
+        </thead>
+        <tbody>'
+          <tr>
+            <td>vaish</td>
+            <td>20</td>
+            <td>cse</td>
+          </tr>
+          <tr>
+            <td>vaibh</td>
+            <td>19</td>
+            <td>Ise</td>
+          </tr>
+          <tr>
+            <td>Sharvani</td>
+            <td>20</td>
+            <td>ECE</td>
+          </tr>
+          
+        </tbody>
+      </table> 
+
+
     </div>
     <div class="cnt1">
-     <h3>Top Skills</h3>
+      <h3>Top Skills</h3>
       <ul>
-         <p class="para1">HTML</p>
-         <li>attributes</li>
-         <Li>tags</Li>
-         <li>forms</li>
-         
-         <p class="para1"> CSS</p>
-            <li>selectors</li>
-            <li>Box model</li>
-            <li>positioning</li>
-         
-               <p class="para1">Javascript</p>
-                <li>DOMS</li>
-                <li>events</li>
-                <li>functions</li>
+        <li>HTML</li>
+       <ul>
+        <li>Tags</li>
+        <li>Attributes</li>
+        <li>Tags</li>
        </ul>
+      </ul>
+      <ul>
+        <li>css</li>
+        <ul>
+          <li>box models</li>
+          <li>selectors</li>
+           <li>positioning</li>
+        </ul>
+      </ul>
+      <ul>
+        <li>js</li>
+        <ul>
+          <li>Events</li>
+          <li>DOMS</li>
+        </ul>
+      </ul>  
+      <li class="data"></li> 
+      <li class="data"></li>     
+      <input type="text" id="in" placeholder="add new skill"/>
+<button id="btn" type="button">Add skill</button>
 
-      <form action="">
-         <input type="text" id="in" >
-         <button  id="btn1" type="submit">Add skill</button>
-      </form>
+  
+
+<script>
+const input = document.getElementById("in");
+const btn = document.getElementById("btn");
+const para = document.querySelector(".data"); // selects first element with class "data"
+
+btn.addEventListener("click", () => {
+    console.log(input.value); // for debugging
+    para.textContent = input.value; // show the input text in the <h3>
+    input.value = ""; // reset input after adding
+});
+</script>
     </div>
     <div class="cnt1">
       <h3>Contact Form</h3>
       <form action="">
-         <p>name:</p>
-         <input type="text">
-         <p>email:</p>
-         <input type="email">
-         <section>
-         <button type="submit" style="padding:3px ;">submit</button>
-         </section>
+        <p>name:</p>
+        <input type="text" />
+        <p>email:</p>
+        <input type="email" />
+        <section>
+          <button type="submit" style="padding: 3px">submit</button>
+        </section>
       </form>
     </div>
-   <div class="cnt1">
+    <div class="cnt1">
       <h1>fun Zone</h1>
       <button id="btnn">change bg-colour</button>
-   </div>
+    </div>
+
     <script>
-      const input=document.getElementById("in");
-      const btn = document.getElementsById("btn1");
-      const para=document.getElementsByClassName("para1");
-
-      input.addEventListener("click", () => {
-       console.log(input.value);
-       para.textContent=input.value;
-          
-     });
-
-     const bg=document.getElementById("btnn")
-     bg.addEventListener("click",() => {
-            document.body.style.backgroundColor="pink";
-     });
-
-
+      const bg = document.getElementById("btnn");
+      bg.addEventListener("click", () => {
+        document.body.style.backgroundColor = "pink";
+      });
     </script>
   </body>
 </html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Table</title>
+    <style>
+        table {
+            border-collapse: collapse;
+            width: 80%;
+            margin: 20px ;
+        }
+        th, td {
+            border: 1px solid #dbcdcd;
+            padding: 8px 12px;
+            text-align: center;
+        }
+        th {
+            background-color: #f6eded;
+        }
+    </style>
+</head>
+<body>
+
+<h2 style="text-align:center;">User List</h2>
+<table id="usersTable">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Username</th>
+            <th>City</th>
+        </tr>
+    </thead>
+    <tbody>
+       
+    </tbody>
+</table>
+
+<script>
+// Fetch 10 users from dummy API
+fetch('https://jsonplaceholder.typicode.com/users')
+    .then(response => response.json())
+    .then(users => {
+        const tableBody = document.querySelector('#usersTable tbody');
+
+        users.slice(0, 10).forEach(user => {
+            const row = document.createElement('tr');
+
+            row.innerHTML = `
+                <td>${user.id}</td>
+                <td>${user.name}</td>
+                <td>${user.email}</td>
+                <td>${user.username}</td>
+                <td>${user.address.city}</td>
+            `;
+
+            tableBody.appendChild(row);
+        });
+    })
+    .catch(error => console.error('Error fetching users:', error));
+</script>
+
+</body>
+</html>
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fetch Images with Different IDs</title>
+    <style>
+        body {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            padding: 20px;
+        }
+        img {
+            border: 2px solid #ccc;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Displaying 10 Images with Different IDs</h1>
+    <div id="image-container"></div>
+
+    <script>
+        // Get the container element where images will be appended
+        const imageContainer = document.getElementById('image-container');
+
+        // Base URL for the images
+        const baseUrl = "https://via.assets.so/movie.png";
+
+        // Loop to create and display 10 images
+        for (let i = 0; i < 10; i++) {
+            // Calculate the image ID starting from 5
+            const imageId = 5 + i;
+
+            // Construct the full image URL with the dynamic ID
+            const imageUrl = `${baseUrl}?id=${imageId}&q=95&w=360&h=360&fit=fill`;
+
+            // Create a new image element. [6, 18]
+            const imgElement = document.createElement('img'); [6, 18]
+
+            // Set the src and alt attributes for the image element. [1, 7]
+            imgElement.src = imageUrl; [2, 3]
+            imgElement.alt = `Movie Image with ID ${imageId}`;
+
+            // Append the newly created image element to the container. [6, 13]
+            imageContainer.appendChild(imgElement); [6, 13]
+        }
+    </script>
+
+</body>
+</html>

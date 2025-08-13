@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fetch images with different id's:</title>
+  </head>
+  <body>
+    <h1>images with different id:</h1>
+    <img id="img-URL" />
+    <script>
+      //     const fetchData =async()=>{
+      //        try{
+      //         const urls= fetch("https://via.assets.so/movie.png?id=5&q=95&w=360&h=360&fit=fill");
+      //         console.log(urls);
+
+      //             for(i=5;i>=5;i++){
+      //                 const imgurl="https://via.assets.so/movie.png?id=5&q=95&w=360&h=360&fit=fill";
+      //                  const imageContainer = document.getElemensById('image-container');
+
+      //                 console.log(imageContainer);
+
+      //             }
+
+      //        }catch(err){
+      //         console.log("error",err);
+      //        }
+      //     };
+      //   fetchData();
+      fetch(imageUrl)
+        .then((response) => response.blob())
+        .then((blob) => {
+           let imgURL =  "https://via.assets.so/movie.png?id=5&q=95&w=360&h=360&fit=fill".createObjectURL(blob);
+          imgElement.src = imgURL;
+        })
+        .catch((error) => console.error("Error fetching image:", error));
+    </script>
+  </body>
+</html>
